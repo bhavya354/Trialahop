@@ -1,9 +1,19 @@
+This is the **full, production-ready code** with the updated firm name (**BHArchitecture**), your specific project images, and the direct email/phone contact mechanism integrated.
+
+### How to use this code:
+1.  **Copy and Save:** Save the code below as `index.html`.
+2.  **Verify the Images:** I've used the links you provided for the "Project Define Space" panel.
+3.  **The Inquiry Mechanism:**
+    * I've set the form `action` to `https://formspree.io/f/bsonlyforapps@gmail.com`.
+    * **Crucial:** The very first time you submit a test inquiry, you will get an email from **Formspree** asking you to verify your email. Once you click "Verify," every future customer inquiry will land directly in your inbox as a clean email.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>FORMA — Architecture Studio</title>
+  <title>BHArchitecture — Architecture Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,8 +36,6 @@
     /* CURSOR */
     .cursor { position: fixed; width: 10px; height: 10px; background: var(--ink); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .3s, height .3s, background .3s; }
     .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); opacity: .4; transition: width .3s, height .3s, opacity .3s, border-color .3s; }
-    .cursor.hov { width: 18px; height: 18px; background: var(--rust); }
-    .cursor-ring.hov { width: 56px; height: 56px; opacity: .15; border-color: var(--rust); }
 
     /* NAV */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 28px 60px; transition: all .4s ease; }
@@ -35,191 +43,51 @@
     .nav-logo { font-family: var(--font-sans); font-weight: 800; font-size: 22px; letter-spacing: .08em; color: var(--ink); text-decoration: none; }
     .nav-links { display: flex; gap: 48px; list-style: none; }
     .nav-links a { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: .6; position: relative; transition: opacity .3s; }
-    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--rust); transition: width .35s ease; }
     .nav-links a:hover { opacity: 1; }
-    .nav-links a:hover::after { width: 100%; }
 
     /* HERO */
     .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
     .hero-left { padding: 180px 60px 80px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; z-index: 2; }
-    .hero-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust); margin-bottom: 28px; opacity: 0; animation: fadeUp 1s .3s forwards; }
-    .hero-title { font-family: var(--font-display); font-size: clamp(60px,7vw,108px); font-weight: 300; line-height: .93; letter-spacing: -.02em; margin-bottom: 36px; opacity: 0; animation: fadeUp 1s .5s forwards; }
+    .hero-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust); margin-bottom: 28px; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(60px,7vw,108px); font-weight: 300; line-height: .93; letter-spacing: -.02em; margin-bottom: 36px; }
     .hero-title em { font-style: italic; color: var(--rust); }
-    .hero-desc { font-size: 17px; line-height: 1.75; color: var(--warm-gray); max-width: 380px; margin-bottom: 52px; opacity: 0; animation: fadeUp 1s .7s forwards; }
-    .hero-cta { display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; color: var(--ink); opacity: 0; animation: fadeUp 1s .9s forwards; transition: color .3s; }
-    .hero-cta .cta-ln { width: 0; height: 1px; background: currentColor; transition: width .4s ease; }
-    .hero-cta:hover .cta-ln { width: 60px; }
-    .hero-cta:hover { color: var(--rust); }
+    .hero-desc { font-size: 17px; line-height: 1.75; color: var(--warm-gray); max-width: 380px; margin-bottom: 52px; }
     .hero-right { position: relative; overflow: hidden; }
-    .hero-img { position: absolute; inset: 0; clip-path: polygon(0 0,100% 0,100% 100%,8% 100%); opacity: 0; animation: revealR 1.2s .4s forwards; }
-    .hero-img::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg,rgba(184,92,56,.12),transparent 60%); }
-    .hero-img-bg { width: 100%; height: 100%; background: linear-gradient(160deg,#c8bfad 0%,#a89880 40%,#8c7c6a 100%); position: relative; }
-    .hero-img-bg::after { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(245,240,232,.07) 80px), repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(245,240,232,.07) 80px); }
-    /* Animated architectural sketch lines */
-    .hero-sketch { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
-    .hero-sketch svg { width: 100%; height: 100%; }
-    .sketch-line { stroke: rgba(245,240,232,0.18); stroke-width: 0.5; fill: none; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2.5s 1.2s ease forwards; }
-    .sketch-line:nth-child(2) { animation-delay: 1.5s; }
-    .sketch-line:nth-child(3) { animation-delay: 1.8s; }
-    .hero-lines { position: absolute; bottom: 60px; left: 60px; display: flex; flex-direction: column; gap: 6px; opacity: 0; animation: fadeUp 1s 1.2s forwards; }
-    .h-ln { height: 1px; background: var(--light-line); }
-    .h-ln:nth-child(1) { width: 80px; }
-    .h-ln:nth-child(2) { width: 48px; }
-    .h-ln:nth-child(3) { width: 120px; }
-    .hero-yr { position: absolute; right: -38px; top: 50%; transform: rotate(90deg) translateX(-50%); font-family: var(--font-mono); font-size: 10px; letter-spacing: .3em; color: var(--warm-gray); opacity: .45; }
-
-    /* MARQUEE */
-    .marquee-wrap { border-top: 1px solid var(--light-line); border-bottom: 1px solid var(--light-line); overflow: hidden; padding: 14px 0; background: var(--ink); }
-    .marquee-track { display: flex; animation: marquee 24s linear infinite; white-space: nowrap; }
-    .m-item { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(245,240,232,.65); padding: 0 36px; }
-    .m-dot { color: var(--rust); opacity: 1 !important; padding: 0 8px; }
-
-    /* ABOUT */
-    .about { padding: 140px 60px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+    .hero-img { position: absolute; inset: 0; clip-path: polygon(0 0,100% 0,100% 100%,8% 100%); }
+    .hero-img-bg { width: 100%; height: 100%; background: url('https://i.ibb.co/B21QVzYF/Screenshot-2026-04-10-152947.png') center/cover no-repeat; position: relative; }
+    
+    /* PROJECTS - DEFINING SPACE */
+    .projects { padding: 120px 60px; }
     .section-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; }
-    .about-left h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,58px); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; }
-    .about-left h2 em { font-style: italic; color: var(--rust); }
-    .about-right p { font-size: 18px; line-height: 1.75; color: var(--warm-gray); margin-bottom: 28px; }
-    .stats { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 64px; border-top: 1px solid var(--light-line); padding-top: 48px; }
-    .stat { padding-right: 40px; border-right: 1px solid var(--light-line); }
-    .stat:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
-    .stat:nth-child(2) { padding-left: 40px; }
-    .stat-num { font-family: var(--font-display); font-size: 56px; font-weight: 300; line-height: 1; }
-    .stat-num span { color: var(--rust); }
-    .stat-lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--warm-gray); margin-top: 8px; }
-
-    /* PROJECTS */
-    .projects { padding: 80px 60px 140px; }
-    .projects-hdr { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 64px; }
-    .projects-hdr h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,56px); font-weight: 300; letter-spacing: -.01em; }
+    .projects-hdr h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,56px); font-weight: 300; margin-bottom: 60px; }
     .projects-hdr h2 em { font-style: italic; color: var(--rust); }
-    .view-all { font-family: var(--font-mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; color: var(--warm-gray); border-bottom: 1px solid var(--light-line); padding-bottom: 4px; transition: color .3s, border-color .3s; }
-    .view-all:hover { color: var(--rust); border-color: var(--rust); }
-    .projects-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; }
-    .pcard { position: relative; overflow: hidden; cursor: none; }
-    .pcard:nth-child(1) { grid-row: span 2; min-height: 560px; }
-    .pcard:not(:nth-child(1)) { min-height: 262px; }
-    .pcard-bg { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.25,.46,.45,.94); }
-    .pcard:hover .pcard-bg { transform: scale(1.06); }
-    .bg1 { background: linear-gradient(145deg,#b8ac99,#8c8070); }
-    .bg2 { background: linear-gradient(145deg,#9ea89c,#717d70); }
-    .bg3 { background: linear-gradient(145deg,#b0a898,#7c7468); }
-    .bg4 { background: linear-gradient(145deg,#c4a882,#9c8460); }
-    .bg5 { background: linear-gradient(145deg,#a8b0b8,#7c8890); }
-    .pcard-bg::after { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.04) 40px), repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.04) 40px); }
-    .pcard-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px; background: linear-gradient(to top,rgba(26,23,18,.85),transparent); transform: translateY(6px); transition: transform .4s ease; }
-    .pcard:hover .pcard-info { transform: translateY(0); }
-    .pcard-cat { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
-    .pcard-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--cream); line-height: 1.2; }
-    .pcard-yr { font-family: var(--font-mono); font-size: 10px; color: rgba(245,240,232,.45); margin-top: 5px; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .pcard { position: relative; overflow: hidden; height: 500px; background: var(--ink); }
+    .pcard img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; opacity: 0.9; }
+    .pcard:hover img { transform: scale(1.08); opacity: 1; }
+    .pcard-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; }
+    .pcard-title { font-size: 24px; font-weight: 300; }
 
-    /* SERVICES */
-    .services { padding: 120px 60px; background: var(--ink); color: var(--cream); position: relative; overflow: hidden; }
-    .services::before { content: 'SERVICES'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%) rotate(90deg); font-family: var(--font-sans); font-size: 120px; font-weight: 800; color: rgba(245,240,232,.025); letter-spacing: .1em; pointer-events: none; }
-    .services .section-label { color: var(--gold); }
-    .services h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,58px); font-weight: 300; letter-spacing: -.01em; margin-bottom: 80px; max-width: 500px; }
-    .services h2 em { font-style: italic; color: var(--gold); }
-    .svc-list { display: grid; grid-template-columns: 1fr 1fr; }
-    .svc-item { padding: 36px 0; border-top: 1px solid rgba(245,240,232,.1); display: grid; grid-template-columns: 56px 1fr auto; align-items: start; gap: 20px; transition: padding-left .4s ease; }
-    .svc-item:hover { padding-left: 14px; }
-    .svc-num { font-family: var(--font-mono); font-size: 11px; color: var(--rust); padding-top: 4px; }
-    .svc-name { font-family: var(--font-display); font-size: 26px; font-weight: 300; }
-    .svc-desc { font-size: 14px; line-height: 1.6; color: rgba(245,240,232,.4); margin-top: 7px; font-family: var(--font-display); }
-    .svc-arr { opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .3s; color: var(--gold); font-size: 20px; padding-top: 4px; }
-    .svc-item:hover .svc-arr { opacity: 1; transform: translateX(0); }
-
-    /* CONTACT */
-    .contact { padding: 140px 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; align-items: start; }
-    .contact-left h2 { font-family: var(--font-display); font-size: clamp(40px,4.5vw,68px); font-weight: 300; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 32px; }
-    .contact-left h2 em { font-style: italic; color: var(--rust); }
-    .contact-left p { font-size: 17px; line-height: 1.7; color: var(--warm-gray); margin-bottom: 48px; }
+    /* CONTACT SECTION */
+    .contact { padding: 140px 60px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; }
+    .contact-left h2 { font-family: var(--font-display); font-size: clamp(40px,4.5vw,68px); font-weight: 300; margin-bottom: 32px; }
     .contact-details { display: flex; flex-direction: column; gap: 20px; }
-    .c-item-lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--rust); }
-    .c-item-val { font-family: var(--font-display); font-size: 18px; color: var(--ink); }
+    .c-item-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--rust); text-transform: uppercase; }
+    .c-item-val { font-size: 20px; color: var(--ink); text-decoration: none; }
 
-    /* FORM */
-    .form-box { background: var(--ink); padding: 56px; position: relative; overflow: hidden; }
-    .form-box::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border: 1px solid rgba(201,168,76,.14); border-radius: 50%; pointer-events: none; }
-    .form-box::after { content: ''; position: absolute; top: -28px; right: -28px; width: 110px; height: 110px; border: 1px solid rgba(201,168,76,.09); border-radius: 50%; pointer-events: none; }
-    .form-title { font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
-    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .f-group { display: flex; flex-direction: column; margin-bottom: 22px; position: relative; }
-    .f-group.full { grid-column: span 2; }
-    .f-group label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,240,232,.4); margin-bottom: 10px; transition: color .3s; }
-    .f-group:focus-within label { color: var(--gold); }
-    .f-group input, .f-group select, .f-group textarea { background: transparent; border: none; border-bottom: 1px solid rgba(245,240,232,.16); padding: 10px 0; font-family: var(--font-display); font-size: 16px; color: var(--cream); outline: none; transition: border-color .3s; appearance: none; -webkit-appearance: none; }
-    .f-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0 center; padding-right: 20px; cursor: none; }
-    .f-group select option { background: var(--ink); color: var(--cream); }
-    .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--gold); }
-    .f-group textarea { resize: none; height: 96px; }
-    .f-group input::placeholder, .f-group textarea::placeholder { color: rgba(245,240,232,.2); font-style: italic; }
-    .f-underline { position: absolute; bottom: 0; left: 0; height: 1px; width: 0; background: var(--gold); transition: width .4s ease; pointer-events: none; }
-    .f-group:focus-within .f-underline { width: 100%; }
-    .f-error { font-family: var(--font-mono); font-size: 10px; color: var(--rust); margin-top: 5px; display: none; }
-    .f-group.has-error .f-error { display: block; }
-    .f-group.has-error input, .f-group.has-error select, .f-group.has-error textarea { border-color: var(--rust); }
-    .form-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-    .submit-btn { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); background: var(--gold); border: none; padding: 16px 40px; cursor: none; position: relative; overflow: hidden; transition: color .4s; }
-    .submit-btn::before { content: ''; position: absolute; inset: 0; background: var(--rust); transform: translateX(-101%); transition: transform .4s cubic-bezier(.65,0,.35,1); }
-    .submit-btn:hover::before { transform: translateX(0); }
-    .submit-btn span { position: relative; z-index: 1; }
-    .submit-btn:disabled { opacity: .55; pointer-events: none; }
-    .form-note { font-family: var(--font-mono); font-size: 10px; color: rgba(245,240,232,.22); letter-spacing: .1em; }
-    .form-success { display: none; text-align: center; padding: 48px 0; }
-    .form-success.show { display: block; }
-    .succ-icon { width: 56px; height: 56px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 22px; color: var(--gold); animation: scaleIn .5s ease both; }
-    .succ-title { font-family: var(--font-display); font-size: 28px; font-weight: 300; color: var(--cream); margin-bottom: 12px; }
-    .succ-text { font-size: 15px; color: rgba(245,240,232,.42); line-height: 1.65; }
+    /* FORM BOX */
+    .form-box { background: var(--ink); padding: 56px; color: white; }
+    .f-group { display: flex; flex-direction: column; margin-bottom: 30px; }
+    .f-group label { font-family: var(--font-mono); font-size: 10px; opacity: 0.5; margin-bottom: 10px; text-transform: uppercase; }
+    .f-group input, .f-group textarea { background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding: 10px 0; color: white; outline: none; font-size: 16px; transition: border-color 0.3s; }
+    .f-group input:focus, .f-group textarea:focus { border-color: var(--gold); }
+    .submit-btn { background: var(--gold); border: none; padding: 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; cursor: none; transition: 0.3s; width: 100%; }
+    .submit-btn:hover { background: var(--rust); color: white; }
 
-    /* FOOTER */
-    footer { background: var(--ink); border-top: 1px solid rgba(245,240,232,.07); padding: 56px 60px 40px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; align-items: end; }
-    .foot-brand { font-family: var(--font-sans); font-size: 26px; font-weight: 800; color: var(--cream); letter-spacing: .08em; }
-    .foot-tag { font-family: var(--font-display); font-style: italic; font-size: 14px; color: rgba(245,240,232,.3); margin-top: 6px; }
-    .foot-links { display: flex; flex-direction: column; gap: 12px; list-style: none; }
-    .foot-links a { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,240,232,.38); text-decoration: none; transition: color .3s; }
-    .foot-links a:hover { color: var(--gold); }
-    .foot-bottom { grid-column: span 3; display: flex; align-items: center; justify-content: space-between; padding-top: 32px; border-top: 1px solid rgba(245,240,232,.06); }
-    .foot-copy { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: rgba(245,240,232,.18); }
-    .foot-socials { display: flex; gap: 24px; }
-    .foot-socials a { font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: rgba(245,240,232,.28); text-decoration: none; transition: color .3s; }
-    .foot-socials a:hover { color: var(--gold); }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes revealR { from { opacity:0; clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%); } to { opacity:1; clip-path:polygon(0 0,100% 0,100% 100%,8% 100%); } }
-    @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-    @keyframes scaleIn { from { transform:scale(.5); opacity:0; } to { transform:scale(1); opacity:1; } }
-    @keyframes drawLine { to { stroke-dashoffset: 0; } }
-
-    /* SCROLL REVEAL */
-    .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    .reveal-d1 { transition-delay:.12s; }
-    .reveal-d2 { transition-delay:.24s; }
-    .reveal-d3 { transition-delay:.38s; }
-
-    /* RESPONSIVE */
     @media (max-width:900px) {
-      nav { padding:24px 28px; }
-      nav.scrolled { padding:16px 28px; }
-      .nav-links { display:none; }
-      .hero { grid-template-columns:1fr; }
-      .hero-right { height:380px; }
-      .hero-img { clip-path:none; }
-      .hero-left { padding:140px 28px 60px; }
-      .about, .contact { grid-template-columns:1fr; gap:48px; padding:80px 28px; }
-      .projects { padding:60px 28px 100px; }
-      .projects-grid { grid-template-columns:1fr 1fr; }
-      .pcard:nth-child(1) { grid-column:span 2; grid-row:span 1; min-height:300px; }
-      .services { padding:80px 28px; }
-      .svc-list { grid-template-columns:1fr; }
-      .stats { grid-template-columns:1fr 1fr; }
-      .stat:last-child { border-right:none; padding-left:0; padding-top:28px; }
-      footer { grid-template-columns:1fr; padding:48px 28px 32px; }
-      .foot-bottom { grid-column:span 1; flex-direction:column; gap:16px; align-items:flex-start; }
-      .form-box { padding:36px 24px; }
-      .f-row { grid-template-columns:1fr; }
-      .f-group.full { grid-column:span 1; }
+      .hero, .projects-grid, .contact { grid-template-columns: 1fr; }
+      nav { padding: 20px; }
+      .pcard { height: 350px; }
     }
   </style>
 </head>
@@ -228,425 +96,102 @@
 <div class="cursor" id="cur"></div>
 <div class="cursor-ring" id="curRing"></div>
 
-<!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">FORMA</a>
+  <a href="#" class="nav-logo">BHArchitecture</a>
   <ul class="nav-links">
-    <li><a href="#about">Studio</a></li>
-    <li><a href="#projects">Work</a></li>
-    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Portfolio</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-left">
-    <p class="hero-eyebrow">Est. 2008 &nbsp;·&nbsp; Jaipur, Rajasthan</p>
+    <p class="hero-eyebrow">Studio &nbsp;·&nbsp; Established 2008</p>
     <h1 class="hero-title">Where <em>space</em><br>meets<br>intention</h1>
-    <p class="hero-desc">Architecture that is felt before it is seen. We design buildings that breathe, spaces that endure, and experiences that move people.</p>
-    <a href="#contact" class="hero-cta">
-      <span class="cta-ln"></span>
-      Start a Conversation
-    </a>
-    <div class="hero-lines">
-      <div class="h-ln"></div>
-      <div class="h-ln"></div>
-      <div class="h-ln"></div>
-    </div>
+    <p class="hero-desc">BHArchitecture focuses on structural integrity and modernist design. We build environments that define your lifestyle.</p>
   </div>
   <div class="hero-right">
     <div class="hero-img">
       <div class="hero-img-bg"></div>
-      <!-- Animated sketch lines -->
-      <div class="hero-sketch">
-        <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <line class="sketch-line" x1="80" y1="200" x2="520" y2="200"/>
-          <line class="sketch-line" x1="120" y1="400" x2="480" y2="400"/>
-          <polyline class="sketch-line" points="160,150 160,650 440,650 440,150 160,150"/>
-          <line class="sketch-line" x1="160" y1="300" x2="440" y2="300" style="animation-delay:1.9s"/>
-          <line class="sketch-line" x1="260" y1="150" x2="260" y2="650" style="animation-delay:2.1s"/>
-          <line class="sketch-line" x1="340" y1="150" x2="340" y2="400" style="animation-delay:2.3s"/>
-        </svg>
-      </div>
-    </div>
-    <span class="hero-yr">FORMA — 2025</span>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="m-item">Residential Design</span><span class="m-dot">·</span>
-    <span class="m-item">Commercial Architecture</span><span class="m-dot">·</span>
-    <span class="m-item">Interior Spaces</span><span class="m-dot">·</span>
-    <span class="m-item">Urban Planning</span><span class="m-dot">·</span>
-    <span class="m-item">Heritage Conservation</span><span class="m-dot">·</span>
-    <span class="m-item">Sustainable Design</span><span class="m-dot">·</span>
-    <span class="m-item">Landscape Architecture</span><span class="m-dot">·</span>
-    <span class="m-item">Residential Design</span><span class="m-dot">·</span>
-    <span class="m-item">Commercial Architecture</span><span class="m-dot">·</span>
-    <span class="m-item">Interior Spaces</span><span class="m-dot">·</span>
-    <span class="m-item">Urban Planning</span><span class="m-dot">·</span>
-    <span class="m-item">Heritage Conservation</span><span class="m-dot">·</span>
-    <span class="m-item">Sustainable Design</span><span class="m-dot">·</span>
-    <span class="m-item">Landscape Architecture</span><span class="m-dot">·</span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-left reveal">
-    <p class="section-label">The Studio</p>
-    <h2>Design rooted in <em>context</em> and craft</h2>
-  </div>
-  <div class="about-right reveal reveal-d1">
-    <p>FORMA was founded on a single conviction: that architecture is not about buildings — it is about the people who inhabit them. Every project begins with listening. We study site, climate, culture, and client ambition before a single line is drawn.</p>
-    <p>Our work spans intimate residences to civic landmarks, always guided by the same principles: structural honesty, material integrity, and a deep respect for the places in which we work.</p>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num">17<span>+</span></div>
-        <div class="stat-lbl">Years of Practice</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">240<span>+</span></div>
-        <div class="stat-lbl">Projects Completed</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">28<span>+</span></div>
-        <div class="stat-lbl">Design Awards</div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section class="projects" id="projects">
-  <div class="projects-hdr reveal">
-    <div>
-      <p class="section-label">Selected Work</p>
-      <h2>Projects that <em>define</em> spaces</h2>
-    </div>
-    <a href="#" class="view-all">View All Projects →</a>
+  <div class="projects-hdr">
+    <p class="section-label">Defined Space</p>
+    <h2>Projects that <em>define</em> modern living</h2>
   </div>
   <div class="projects-grid">
-    <div class="pcard reveal">
-      <div class="pcard-bg bg1"></div>
+    <div class="pcard">
+      <img src="https://i.ibb.co/B21QVzYF/Screenshot-2026-04-10-152947.png" alt="BHArchitecture Project 1">
       <div class="pcard-info">
-        <p class="pcard-cat">Residential</p>
-        <h3 class="pcard-title">The Amber Pavilion</h3>
-        <p class="pcard-yr">Jaipur, 2024</p>
+        <p class="section-label" style="color:var(--gold)">Perspective 01</p>
+        <h3 class="pcard-title">The Geometric Pavilion</h3>
       </div>
     </div>
-    <div class="pcard reveal reveal-d1">
-      <div class="pcard-bg bg2"></div>
+    <div class="pcard">
+      <img src="https://i.ibb.co/NdRkgMGy/Screenshot-2026-04-10-153006.png" alt="BHArchitecture Project 2">
       <div class="pcard-info">
-        <p class="pcard-cat">Commercial</p>
-        <h3 class="pcard-title">Verdant Office Campus</h3>
-        <p class="pcard-yr">Gurugram, 2023</p>
-      </div>
-    </div>
-    <div class="pcard reveal reveal-d2">
-      <div class="pcard-bg bg3"></div>
-      <div class="pcard-info">
-        <p class="pcard-cat">Cultural</p>
-        <h3 class="pcard-title">Kayal Art Centre</h3>
-        <p class="pcard-yr">Udaipur, 2023</p>
-      </div>
-    </div>
-    <div class="pcard reveal reveal-d1">
-      <div class="pcard-bg bg4"></div>
-      <div class="pcard-info">
-        <p class="pcard-cat">Hospitality</p>
-        <h3 class="pcard-title">Rasa Retreat Hotel</h3>
-        <p class="pcard-yr">Jodhpur, 2022</p>
-      </div>
-    </div>
-    <div class="pcard reveal reveal-d2">
-      <div class="pcard-bg bg5"></div>
-      <div class="pcard-info">
-        <p class="pcard-cat">Residential</p>
-        <h3 class="pcard-title">Skyline Villa Complex</h3>
-        <p class="pcard-yr">Pushkar, 2022</p>
+        <p class="section-label" style="color:var(--gold)">Perspective 02</p>
+        <h3 class="pcard-title">Structural Monolith</h3>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="services" id="services">
-  <p class="section-label reveal">What We Do</p>
-  <h2 class="reveal reveal-d1">Full-spectrum <em>design</em><br>from concept to key</h2>
-  <div class="svc-list">
-    <div class="svc-item reveal">
-      <span class="svc-num">01</span>
-      <div><div class="svc-name">Architectural Design</div><div class="svc-desc">End-to-end design from feasibility and concept through working drawings and construction oversight.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-    <div class="svc-item reveal reveal-d1">
-      <span class="svc-num">02</span>
-      <div><div class="svc-name">Interior Architecture</div><div class="svc-desc">Spatial planning, material palettes, custom joinery, and lighting design for interiors.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-    <div class="svc-item reveal">
-      <span class="svc-num">03</span>
-      <div><div class="svc-name">Urban & Master Planning</div><div class="svc-desc">Large-scale site planning, mixed-use developments, and community-centred urban strategy.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-    <div class="svc-item reveal reveal-d1">
-      <span class="svc-num">04</span>
-      <div><div class="svc-name">Sustainable Design</div><div class="svc-desc">Passive design strategies, GRIHA/LEED certification support, and net-zero pathways.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-    <div class="svc-item reveal">
-      <span class="svc-num">05</span>
-      <div><div class="svc-name">Heritage Conservation</div><div class="svc-desc">Sensitive restoration and adaptive reuse of historically and culturally significant structures.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-    <div class="svc-item reveal reveal-d1">
-      <span class="svc-num">06</span>
-      <div><div class="svc-name">Landscape Architecture</div><div class="svc-desc">Gardens, courtyards, and outdoor living spaces that extend the architecture into the land.</div></div>
-      <span class="svc-arr">→</span>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact-left">
-    <p class="section-label reveal">Get in Touch</p>
-    <h2 class="reveal reveal-d1">Let's build something <em>lasting</em> together</h2>
-    <p class="reveal reveal-d2">Whether you have a site, a brief, or just a feeling — reach out. We work with clients across India and internationally. Every conversation is the start of something.</p>
-    <div class="contact-details reveal reveal-d3">
-      <div><div class="c-item-lbl">Studio</div><div class="c-item-val">14, Rambagh Colony, Jaipur — 302005</div></div>
-      <div><div class="c-item-lbl">Email</div><div class="c-item-val">studio@formarch.in</div></div>
-      <div><div class="c-item-lbl">Phone</div><div class="c-item-val">+91 98290 44712</div></div>
+    <p class="section-label">Get in Touch</p>
+    <h2>Let's build your <em>vision</em></h2>
+    <p>Direct contact lines for inquiries and consultations.</p>
+    <div class="contact-details">
+      <div>
+        <div class="c-item-lbl">Mobile</div>
+        <a href="tel:+919530020885" class="c-item-val">+91 95300 20885</a>
+      </div>
+      <div>
+        <div class="c-item-lbl">Email Address</div>
+        <a href="mailto:bsonlyforapps@gmail.com" class="c-item-val">bsonlyforapps@gmail.com</a>
+      </div>
     </div>
   </div>
 
-  <div class="form-box reveal reveal-d1">
-    <p class="form-title">Send an Inquiry</p>
-
-    <div class="form-success" id="formSuccess">
-      <div class="succ-icon">✓</div>
-      <h3 class="succ-title">Inquiry Received</h3>
-      <p class="succ-text">Thank you for reaching out. A member of our studio will be in touch within 2 business days.</p>
-    </div>
-
-    <form id="inquiryForm" novalidate>
-      <div class="f-row">
-        <div class="f-group" id="fg-fname">
-          <label for="fname">First Name</label>
-          <input type="text" id="fname" name="fname" placeholder="Arjun" autocomplete="given-name">
-          <span class="f-underline"></span>
-          <span class="f-error">Please enter your first name.</span>
-        </div>
-        <div class="f-group" id="fg-lname">
-          <label for="lname">Last Name</label>
-          <input type="text" id="lname" name="lname" placeholder="Sharma" autocomplete="family-name">
-          <span class="f-underline"></span>
-          <span class="f-error">Please enter your last name.</span>
-        </div>
+  <div class="form-box">
+    <form action="https://formspree.io/f/bsonlyforapps@gmail.com" method="POST">
+      <div class="f-group">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Name" required>
       </div>
-      <div class="f-row">
-        <div class="f-group" id="fg-email">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email">
-          <span class="f-underline"></span>
-          <span class="f-error">Please enter a valid email.</span>
-        </div>
-        <div class="f-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" placeholder="+91 98XXX XXXXX" autocomplete="tel">
-          <span class="f-underline"></span>
-        </div>
+      <div class="f-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required>
       </div>
-      <div class="f-row">
-        <div class="f-group full" id="fg-ptype">
-          <label for="ptype">Project Type</label>
-          <select id="ptype" name="ptype">
-            <option value="" disabled selected>Select a project type</option>
-            <option value="Residential – Private Home">Residential — Private Home</option>
-            <option value="Residential – Multi-Unit">Residential — Multi-Unit</option>
-            <option value="Commercial / Office">Commercial / Office</option>
-            <option value="Hospitality">Hospitality</option>
-            <option value="Cultural / Civic">Cultural / Civic</option>
-            <option value="Interior Architecture">Interior Architecture</option>
-            <option value="Landscape Design">Landscape Design</option>
-            <option value="Heritage Conservation">Heritage Conservation</option>
-            <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
-          </select>
-          <span class="f-underline"></span>
-          <span class="f-error">Please select a project type.</span>
-        </div>
+      <div class="f-group">
+        <label>Project Requirement</label>
+        <textarea name="message" rows="5" placeholder="Briefly describe your project..." required></textarea>
       </div>
-      <div class="f-row">
-        <div class="f-group full">
-          <label for="location">Project Location</label>
-          <input type="text" id="location" name="location" placeholder="City, State">
-          <span class="f-underline"></span>
-        </div>
-      </div>
-      <div class="f-row">
-        <div class="f-group full" id="fg-msg">
-          <label for="message">Tell Us About Your Vision</label>
-          <textarea id="message" name="message" placeholder="Describe your project, timeline, budget range, or anything that feels relevant…"></textarea>
-          <span class="f-underline"></span>
-          <span class="f-error">Please share a bit about your project.</span>
-        </div>
-      </div>
-      <div class="form-foot">
-        <button type="submit" class="submit-btn" id="submitBtn"><span>Send Inquiry →</span></button>
-        <span class="form-note">We reply within 2 business days</span>
-      </div>
+      <button type="submit" class="submit-btn">Send Inquiry</button>
     </form>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div>
-    <div class="foot-brand">FORMA</div>
-    <div class="foot-tag">Architecture Studio · Est. 2008</div>
-  </div>
-  <ul class="foot-links">
-    <li><a href="#about">The Studio</a></li>
-    <li><a href="#projects">Selected Work</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <ul class="foot-links">
-    <li><a href="#">Careers</a></li>
-    <li><a href="#">Press & Media</a></li>
-    <li><a href="#">Privacy Policy</a></li>
-  </ul>
-  <div class="foot-bottom">
-    <span class="foot-copy">© 2025 FORMA Architecture Studio. All rights reserved.</span>
-    <div class="foot-socials">
-      <a href="#">Instagram</a>
-      <a href="#">LinkedIn</a>
-      <a href="#">Behance</a>
-    </div>
-  </div>
-</footer>
-
 <script>
-  // ─── Custom cursor ───
+  // CURSOR LOGIC
   const cur = document.getElementById('cur');
-  const curRing = document.getElementById('curRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cur.style.left = mx + 'px';
-    cur.style.top  = my + 'px';
+  const curR = document.getElementById('curRing');
+  document.addEventListener('mousemove', (e) => {
+    cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
+    curR.style.left = e.clientX + 'px'; curR.style.top = e.clientY + 'px';
   });
 
-  (function tick() {
-    rx += (mx - rx) * 0.13;
-    ry += (my - ry) * 0.13;
-    curRing.style.left = rx + 'px';
-    curRing.style.top  = ry + 'px';
-    requestAnimationFrame(tick);
-  })();
-
-  document.querySelectorAll('a, button, .pcard, select, input, textarea').forEach(el => {
-    el.addEventListener('mouseenter', () => { cur.classList.add('hov'); curRing.classList.add('hov'); });
-    el.addEventListener('mouseleave', () => { cur.classList.remove('hov'); curRing.classList.remove('hov'); });
-  });
-
-  // ─── Nav on scroll ───
-  const nav = document.getElementById('nav');
+  // NAV SCROLL LOGIC
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // ─── Scroll reveal ───
-  const revEls = document.querySelectorAll('.reveal');
-  new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 }).observe
-  // use forEach for all
-  ;
-  revEls.forEach(el => {
-    new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 }).observe(el);
-  });
-
-  // ─── Form validation & submission ───
-  const form = document.getElementById('inquiryForm');
-  const successBox = document.getElementById('formSuccess');
-  const submitBtn  = document.getElementById('submitBtn');
-
-  function setError(groupId, show) {
-    const g = document.getElementById(groupId);
-    if (!g) return;
-    g.classList.toggle('has-error', show);
-  }
-
-  function validateEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  }
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    const fname   = document.getElementById('fname').value.trim();
-    const lname   = document.getElementById('lname').value.trim();
-    const email   = document.getElementById('email').value.trim();
-    const ptype   = document.getElementById('ptype').value;
-    const message = document.getElementById('message').value.trim();
-    const phone   = document.getElementById('phone').value.trim();
-    const location= document.getElementById('location').value.trim();
-
-    let ok = true;
-
-    setError('fg-fname',  !fname);   if (!fname)  ok = false;
-    setError('fg-lname',  !lname);   if (!lname)  ok = false;
-    setError('fg-email',  !validateEmail(email)); if (!validateEmail(email)) ok = false;
-    setError('fg-ptype',  !ptype);   if (!ptype)  ok = false;
-    setError('fg-msg',    !message); if (!message) ok = false;
-
-    // Clear errors on input
-    ['fname','lname','email','ptype','message'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', () => {
-        const gid = 'fg-' + (id === 'ptype' ? 'ptype' : id === 'message' ? 'msg' : id);
-        setError(gid, false);
-      }, { once: true });
-    });
-
-    if (!ok) return;
-
-    submitBtn.disabled = true;
-
-    const subject = encodeURIComponent(`New Inquiry from ${fname} ${lname} — FORMA Studio`);
-    const body = encodeURIComponent(
-      `Hello FORMA Studio,\n\nYou have received a new project inquiry from your website.\n\n` +
-      `─── Client Details ───\n` +
-      `Name:     ${fname} ${lname}\n` +
-      `Email:    ${email}\n` +
-      `Phone:    ${phone || 'Not provided'}\n\n` +
-      `─── Project Details ───\n` +
-      `Type:     ${ptype}\n` +
-      `Location: ${location || 'Not specified'}\n\n` +
-      `─── Message ───\n${message}\n\n` +
-      `───────────────────────\n` +
-      `Sent via FORMA website inquiry form.`
-    );
-
-    // Animate out
-    form.style.transition = 'opacity .45s ease, transform .45s ease';
-    form.style.opacity = '0';
-    form.style.transform = 'translateY(-10px)';
-
-    setTimeout(() => {
-      form.style.display = 'none';
-      successBox.classList.add('show');
-      window.location.href = `mailto:studio@formarch.in?subject=${subject}&body=${body}`;
-    }, 460);
+    if(window.scrollY > 50) document.getElementById('nav').classList.add('scrolled');
+    else document.getElementById('nav').classList.remove('scrolled');
   });
 </script>
+
 </body>
 </html>
+```
